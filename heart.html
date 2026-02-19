@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  color: white;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  background: white;
+  color: #ff4b6e;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+.heart {
+  font-size: 80px;
+  display: none;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <h2 id="text">Are you ready? ❤️</h2>
+  <button onclick="showHeart()">Click Here</button>
+  <div class="heart" id="heart">❤️</div>
+</div>
+
+<script>
+function showHeart() {
+  document.getElementById("text").style.display = "none";
+  document.querySelector("button").style.display = "none";
+  document.getElementById("heart").style.display = "block";
+
+  setTimeout(function() {
+  // Hide the heart
+  document.getElementById("heart").style.display = "none";
+
+  // Add video element
+  const video = document.createElement("video");
+  video.src = "QV_1771473469231.mp4";  // <-- Put your video file name here
+  video.width = 640;          // width of video
+  video.controls = true;      // show play/pause controls
+  video.autoplay = true;      // auto start
+
+  document.querySelector(".container").appendChild(video);
+}, 2000);
+}
+</script>
+
+</body>
+</html>
